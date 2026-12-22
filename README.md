@@ -1,36 +1,20 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Atlas İş Güvenliği — Kurumsal KKD & İş Güvenliği Web Sitesi
 
-## Getting Started
+İstanbul Kartal merkezli **Atlas İş Güvenliği** için geliştirilmiş modern kurumsal web sitesi ve interaktif Kişisel Koruyucu Donanım (KKD) ürün kataloğu.
 
-First, run the development server:
+## Özellikler
+- **İnteraktif KKD Ürün Kataloğu**: Kafa/göz/kulak koruma, solunum & maskeler, iş eldivenleri, iş ayakkabıları, yüksekte çalışma, iş kıyafetleri ve trafik/LOTO kategorilerinde arama, marka (`3M`, `UVEX`, `SARA`, `Atlas Pro`) ve kategori filtreleme.
+- **Teknik Detay & EN/CE Sertifika Görünümü**: Ürün kartlarında ve detay modalında `EN 397`, `EN 166`, `EN 149`, `EN 388`, `EN ISO 20345`, `EN 361`, `EN ISO 20471`, `OSHA 1910.147` standart bilgileri.
+- **Teklif Listesi (RFQ) & Kurumsal Toptan Formu**: Seçilen ürünleri adetleriyle birlikte teklif listesine ekleme, kurumsal teklif formuna aktarma ve tek tıkla WhatsApp veya e-posta üzerinden iletme.
+- **Kartal/İstanbul Konum & Harita**: Cumhuriyet Mah., Önal Sk. No:12, 34876 Kartal/İstanbul için gömülü Google Haritalar ve yol tarifi.
 
+## Teknolojiler
+- Next.js 16 (App Router) & React 19
+- TypeScript & Tailwind CSS v4
+- Lucide Icons
+
+## Geliştirme
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
