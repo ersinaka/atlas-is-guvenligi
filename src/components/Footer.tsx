@@ -1,9 +1,10 @@
+import Link from "next/link";
 import { MapPin, Phone, Mail } from "lucide-react";
 import { COMPANY, PRODUCT_GROUPS } from "@/data/catalog";
 
 export function Footer() {
   return (
-    <footer className="bg-[#0B1F3A] text-slate-300 border-t border-white/10">
+    <footer className="bg-[#0B1F3A] text-slate-300 border-t border-white/10 print:hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           <div>
@@ -14,6 +15,9 @@ export function Footer() {
               İstanbul Kartal merkezli faaliyet gösteren, CE ve ilgili EN standartlarına uygun
               kişisel koruyucu donanım (KKD) ve iş güvenliği ekipmanları tedarikçisi.
             </p>
+            <div className="mt-4 text-xs text-slate-400">
+              Google Değerlendirmesi: <strong className="text-white">{COMPANY.ratingDisplay} / 5</strong> ({COMPANY.reviewCount} yorum)
+            </div>
           </div>
 
           <div>
@@ -22,29 +26,29 @@ export function Footer() {
             </h3>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <a href="#kurumsal" className="hover:text-white transition-colors">
-                  Hakkımızda
-                </a>
+                <Link href="/" className="hover:text-white transition-colors">
+                  Ana Sayfa
+                </Link>
               </li>
               <li>
-                <a href="#urun-gruplari" className="hover:text-white transition-colors">
-                  Ürün Gruplarımız
-                </a>
+                <Link href="/kurumsal" className="hover:text-white transition-colors">
+                  Hakkımızda &amp; Standartlar
+                </Link>
               </li>
               <li>
-                <a href="#hizmetler" className="hover:text-white transition-colors">
-                  Kurumsal ve Toptan Satış
-                </a>
+                <Link href="/urunler" className="hover:text-white transition-colors">
+                  Ürün Grupları &amp; Katalog
+                </Link>
               </li>
               <li>
-                <a href="#markalar" className="hover:text-white transition-colors">
-                  Markalarımız
-                </a>
+                <Link href="/teklif" className="hover:text-white transition-colors">
+                  Kurumsal Teklif Talebi
+                </Link>
               </li>
               <li>
-                <a href="#iletisim" className="hover:text-white transition-colors">
-                  İletişim ve Teklif
-                </a>
+                <Link href="/iletisim" className="hover:text-white transition-colors">
+                  İletişim &amp; Kartal Mağaza
+                </Link>
               </li>
             </ul>
           </div>
@@ -55,10 +59,10 @@ export function Footer() {
             </h3>
             <ul className="space-y-2.5 text-sm">
               {PRODUCT_GROUPS.map((g) => (
-                <li key={g.id}>
-                  <a href="#urun-gruplari" className="hover:text-white transition-colors">
-                    {g.title}
-                  </a>
+                <li key={g.slug}>
+                  <Link href={`/urunler/${g.slug}`} className="hover:text-white transition-colors">
+                    {g.shortTitle}
+                  </Link>
                 </li>
               ))}
             </ul>
