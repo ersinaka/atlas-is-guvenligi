@@ -1,32 +1,18 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, Inter, JetBrains_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const barlowCondensed = Barlow_Condensed({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-display",
-  weight: ["600", "700", "800"],
-  display: "swap",
-});
-
-const inter = Inter({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin", "latin-ext"],
   variable: "--font-sans",
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "ATLAS İŞ GÜVENLİĞİ | CE & EN Standartlı KKD Tedarikçisi · Kartal, İstanbul",
+  title: "Atlas İş Güvenliği | Kurumsal KKD ve İş Güvenliği Ekipmanları — İstanbul",
   description:
-    "İstanbul Kartal merkezli Atlas İş Güvenliği. 3M, UVEX ve SARA başta olmak üzere CE ve EN standartlı KKD, iş kıyafetleri, yüksekte çalışma, trafik ve LOTO ekipmanlarında bireysel ve kurumsal toptan tedarik.",
+    "İstanbul Kartal merkezli Atlas İş Güvenliği, CE ve EN standartlarına uygun kişisel koruyucu donanım (KKD), iş kıyafetleri, yüksekte çalışma ve LOTO ekipmanlarında kurumsal ve toptan tedarik sunar.",
 };
 
 export default function RootLayout({
@@ -35,11 +21,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="tr"
-      className={`${barlowCondensed.variable} ${inter.variable} ${jetbrainsMono.variable} scroll-smooth`}
-    >
-      <body className="font-sans antialiased bg-[#F4F3EF] text-[#111214] selection:bg-[#E63B1E] selection:text-white">
+    <html lang="tr" className={`${jakarta.variable} scroll-smooth`}>
+      <body className="font-sans antialiased bg-white text-[#0F172A] selection:bg-[#0B1F3A] selection:text-white">
         {children}
       </body>
     </html>

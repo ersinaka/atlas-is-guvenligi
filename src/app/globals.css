@@ -1,35 +1,13 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: var(--font-display), "Barlow Condensed", sans-serif;
-  --font-sans: var(--font-sans), "Inter", system-ui, sans-serif;
-  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: var(--font-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
 
 :root {
-  --paper: #f4f3ef;
-  --ink: #111214;
-  --rule: #d5d2c8;
-  --signal: #e63b1e;
-}
-
-.font-display {
-  font-family: var(--font-display), "Barlow Condensed", sans-serif;
-}
-
-/* Subtle architectural registration grid */
-.bg-blueprint {
-  background-image:
-    linear-gradient(to right, rgba(17, 18, 20, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(17, 18, 20, 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-/* Monochrome industrial map styling */
-.map-industrial {
-  filter: grayscale(100%) contrast(1.08) brightness(0.96);
-  transition: filter 0.3s ease;
-}
-.map-industrial:hover {
-  filter: grayscale(15%) contrast(1.02) brightness(1);
+  --navy: #0b1f3a;
+  --navy-light: #132f54;
+  --accent: #d97706;
+  --surface: #f6f8fa;
+  --border: #e2e8f0;
 }
