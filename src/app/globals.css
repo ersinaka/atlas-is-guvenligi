@@ -2,12 +2,61 @@
 
 @theme inline {
   --font-sans: var(--font-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
 }
 
 :root {
+  --navy-deep: #071426;
   --navy: #0b1f3a;
-  --navy-light: #132f54;
-  --accent: #d97706;
-  --surface: #f6f8fa;
+  --navy-mid: #122d52;
+  --amber: #d97706;
+  --amber-bright: #f59e0b;
+  --surface: #f7f9fc;
   --border: #e2e8f0;
+}
+
+/* Subtle architectural grid for dark flagship banners */
+.bg-corp-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-corp-dots {
+  background-image: radial-gradient(rgba(11, 31, 58, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Executive card elevation */
+.card-executive {
+  box-shadow:
+    0 1px 2px rgba(7, 20, 38, 0.04),
+    0 8px 24px -8px rgba(7, 20, 38, 0.06);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+}
+
+.card-executive:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 4px 10px rgba(7, 20, 38, 0.06),
+    0 20px 40px -12px rgba(7, 20, 38, 0.12);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }

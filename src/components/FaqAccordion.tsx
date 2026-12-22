@@ -8,7 +8,7 @@ export function FaqAccordion() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="divide-y divide-slate-200 border border-slate-200 rounded-lg bg-white overflow-hidden">
+    <div className="divide-y divide-slate-200/80 border border-slate-200/90 rounded-2xl bg-white overflow-hidden shadow-xs">
       {CORPORATE_FAQS.map((item, idx) => {
         const isOpen = openIndex === idx;
         return (

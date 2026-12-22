@@ -13,9 +13,11 @@ export default function KurumsalPage() {
   return (
     <main>
       {/* Page Banner */}
-      <section className="bg-[#0B1F3A] text-white py-16 lg:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-xs font-semibold uppercase tracking-widest text-amber-400 mb-3">
+      <section className="relative bg-[#071426] bg-corp-grid text-white py-16 lg:py-22 overflow-hidden">
+        <div className="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-amber-500/12 blur-[120px] pointer-events-none" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-amber-400 mb-3">
+            <span className="w-6 h-0.5 bg-amber-400" />
             Kurumsal
           </div>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight max-w-3xl">
@@ -106,12 +108,12 @@ export default function KurumsalPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {EN_STANDARDS.map((std) => (
-              <div key={std.code} className="p-6 rounded-lg bg-white border border-slate-200">
-                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded mb-3">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
+              <div key={std.code} className="p-6 rounded-2xl bg-white border border-slate-200/90 card-executive">
+                <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-md mb-3">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-amber-600" />
                   {std.code}
                 </div>
-                <h3 className="text-base font-bold text-[#0B1F3A]">{std.title}</h3>
+                <h3 className="text-base font-bold text-[#071426]">{std.title}</h3>
                 <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">{std.scope}</p>
               </div>
             ))}

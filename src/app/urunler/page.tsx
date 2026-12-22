@@ -10,9 +10,11 @@ export const metadata: Metadata = {
 export default function UrunlerPage() {
   return (
     <main>
-      <section className="bg-[#0B1F3A] text-white py-16 lg:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-xs font-semibold uppercase tracking-widest text-amber-400 mb-3">
+      <section className="relative bg-[#071426] bg-corp-grid text-white py-16 lg:py-22 overflow-hidden">
+        <div className="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-amber-500/12 blur-[120px] pointer-events-none" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-amber-400 mb-3">
+            <span className="w-6 h-0.5 bg-amber-400" />
             Kurumsal Katalog
           </div>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight max-w-3xl">
