@@ -1,138 +1,125 @@
-import { MapPin, Phone, Mail, Clock, Navigation, Star, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Phone, MessageCircle, Star } from "lucide-react";
 import { COMPANY } from "@/data/catalog";
 
 export function ContactLocationSection() {
   return (
-    <section id="iletisim" className="py-20 bg-[#F8F9FA] border-t border-slate-200 scroll-mt-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-10">
-          <span className="inline-block font-mono text-xs font-semibold uppercase tracking-widest text-orange-600 mb-2">
-            Mağaza &amp; İletişim
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0E1116]">
-            Kartal Merkez Mağazamız &amp; Kurumsal İletişim
-          </h2>
-          <p className="mt-3 text-slate-600 text-base">
-            Ürünlerimizi yerinde incelemek, numune talep etmek veya doğrudan teslimat almak için
-            Kartal / İstanbul adresimizi ziyaret edebilirsiniz.
-          </p>
+    <section id="iletisim" className="bg-white border-b border-[#111214]/15 scroll-mt-24">
+      <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12">
+        {/* Left: Kartal Showroom Details */}
+        <div className="lg:col-span-5 px-4 sm:px-6 lg:px-10 py-16 lg:py-20 border-b lg:border-b-0 lg:border-r border-[#111214]/15 flex flex-col justify-between">
+          <div>
+            <div className="font-mono text-xs uppercase tracking-widest text-[#E63B1E] font-semibold">
+              05 / MAĞAZA &amp; KONUM
+            </div>
+            <h2 className="font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-[#111214] mt-1">
+              KARTAL / İSTANBUL MERKEZ
+            </h2>
+
+            <div className="mt-8 divide-y divide-[#111214]/15 border-y border-[#111214]/15 text-sm">
+              <div className="py-4">
+                <div className="font-mono text-[10px] uppercase tracking-widest text-[#111214]/50">
+                  Adres
+                </div>
+                <div className="font-semibold text-[#111214] mt-1">{COMPANY.address}</div>
+              </div>
+
+              <div className="py-4 grid grid-cols-2 gap-4">
+                <div>
+                  <div className="font-mono text-[10px] uppercase tracking-widest text-[#111214]/50">
+                    Telefon
+                  </div>
+                  <a
+                    href={COMPANY.phoneHref}
+                    className="font-mono font-bold text-[#111214] hover:text-[#E63B1E] mt-1 block"
+                  >
+                    {COMPANY.phoneDisplay}
+                  </a>
+                </div>
+                <div>
+                  <div className="font-mono text-[10px] uppercase tracking-widest text-[#111214]/50">
+                    WhatsApp
+                  </div>
+                  <a
+                    href={`https://wa.me/${COMPANY.whatsappDigits}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono font-bold text-[#111214] hover:text-[#E63B1E] mt-1 block"
+                  >
+                    {COMPANY.whatsappDisplay}
+                  </a>
+                </div>
+              </div>
+
+              <div className="py-4 grid grid-cols-2 gap-4">
+                <div>
+                  <div className="font-mono text-[10px] uppercase tracking-widest text-[#111214]/50">
+                    E-posta
+                  </div>
+                  <a
+                    href={`mailto:${COMPANY.email}`}
+                    className="font-medium text-[#111214] hover:text-[#E63B1E] mt-1 block break-all"
+                  >
+                    {COMPANY.email}
+                  </a>
+                </div>
+                <div>
+                  <div className="font-mono text-[10px] uppercase tracking-widest text-[#111214]/50">
+                    Çalışma Saatleri
+                  </div>
+                  <div className="font-mono font-medium text-[#111214] mt-1">{COMPANY.hours}</div>
+                </div>
+              </div>
+
+              <div className="py-4 flex items-center justify-between">
+                <span className="font-mono text-[10px] uppercase tracking-widest text-[#111214]/50">
+                  Google Değerlendirmesi
+                </span>
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#111214]">
+                  <Star className="w-3.5 h-3.5 fill-[#E63B1E] text-[#E63B1E]" />
+                  {COMPANY.rating} / 5 ({COMPANY.reviewCount} yorum)
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-8 grid grid-cols-3 gap-2">
+            <a
+              href={COMPANY.mapDirectionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="h-11 bg-[#111214] hover:bg-[#E63B1E] text-white font-mono text-xs font-semibold uppercase flex items-center justify-center gap-1.5 transition-colors"
+            >
+              Yol Tarifi
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href={COMPANY.phoneHref}
+              className="h-11 border border-[#111214] hover:bg-[#111214] hover:text-white text-[#111214] font-mono text-xs font-semibold uppercase flex items-center justify-center gap-1.5 transition-colors"
+            >
+              <Phone className="w-3.5 h-3.5" />
+              Ara
+            </a>
+            <a
+              href={`https://wa.me/${COMPANY.whatsappDigits}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="h-11 border border-[#111214] hover:bg-[#111214] hover:text-white text-[#111214] font-mono text-xs font-semibold uppercase flex items-center justify-center gap-1.5 transition-colors"
+            >
+              <MessageCircle className="w-3.5 h-3.5" />
+              WhatsApp
+            </a>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Contact Details Card */}
-          <div className="lg:col-span-5 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 flex flex-col justify-between shadow-xs">
-            <div className="space-y-6">
-              {/* Rating Header */}
-              <div className="flex items-center justify-between pb-5 border-b border-slate-100">
-                <div>
-                  <h3 className="text-lg font-extrabold text-[#0E1116]">{COMPANY.name}</h3>
-                  <p className="text-xs text-slate-500">İş Güvenliği ve Sağlığı Tedarikçisi</p>
-                </div>
-                <div className="text-right">
-                  <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-700 font-bold text-sm">
-                    <Star className="w-4 h-4 fill-amber-400 text-amber-500" />
-                    {COMPANY.rating}
-                  </div>
-                  <div className="text-[11px] text-slate-500 mt-0.5">
-                    {COMPANY.reviewCount} Google yorumu
-                  </div>
-                </div>
-              </div>
-
-              <div className="space-y-4">
-                <div className="flex items-start gap-3.5">
-                  <MapPin className="w-5 h-5 text-orange-600 shrink-0 mt-0.5" />
-                  <div>
-                    <div className="text-xs font-mono font-semibold uppercase text-slate-400">
-                      Adres
-                    </div>
-                    <div className="text-sm font-semibold text-[#0E1116]">{COMPANY.address}</div>
-                    <div className="text-xs text-slate-500 mt-0.5">{COMPANY.addressNote}</div>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3.5">
-                  <Phone className="w-5 h-5 text-orange-600 shrink-0 mt-0.5" />
-                  <div>
-                    <div className="text-xs font-mono font-semibold uppercase text-slate-400">
-                      Telefon &amp; Kurumsal Hat
-                    </div>
-                    <a
-                      href={COMPANY.phoneHref}
-                      className="block text-sm font-mono font-bold text-[#0E1116] hover:text-orange-600 transition-colors"
-                    >
-                      {COMPANY.phoneDisplay}
-                    </a>
-                    <a
-                      href={`https://wa.me/${COMPANY.whatsappDigits}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block text-xs font-mono text-slate-600 hover:text-emerald-600 mt-0.5"
-                    >
-                      WhatsApp: {COMPANY.whatsappDisplay}
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3.5">
-                  <Mail className="w-5 h-5 text-orange-600 shrink-0 mt-0.5" />
-                  <div>
-                    <div className="text-xs font-mono font-semibold uppercase text-slate-400">
-                      E-posta
-                    </div>
-                    <a
-                      href={`mailto:${COMPANY.email}`}
-                      className="text-sm font-semibold text-[#0E1116] hover:text-orange-600 transition-colors"
-                    >
-                      {COMPANY.email}
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3.5">
-                  <Clock className="w-5 h-5 text-orange-600 shrink-0 mt-0.5" />
-                  <div>
-                    <div className="text-xs font-mono font-semibold uppercase text-slate-400">
-                      Çalışma Saatleri
-                    </div>
-                    <div className="text-sm font-semibold text-[#0E1116]">{COMPANY.hours}</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-8 pt-6 border-t border-slate-100 grid grid-cols-2 gap-3">
-              <a
-                href={COMPANY.mapDirectionsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#0E1116] hover:bg-orange-600 text-white text-sm font-semibold transition-colors"
-              >
-                <Navigation className="w-4 h-4" />
-                Yol Tarifi Al
-              </a>
-              <a
-                href={`https://wa.me/${COMPANY.whatsappDigits}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-colors"
-              >
-                <MessageCircle className="w-4 h-4" />
-                WhatsApp
-              </a>
-            </div>
-          </div>
-
-          {/* Embedded Google Map */}
-          <div className="lg:col-span-7 rounded-3xl overflow-hidden border border-slate-200 shadow-xs min-h-[380px] bg-slate-200">
-            <iframe
-              title="Atlas İş Güvenliği Kartal İstanbul Haritası"
-              src={COMPANY.mapEmbedUrl}
-              className="w-full h-full min-h-[380px] border-0"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </div>
+        {/* Right: Full-Bleed Industrial Map */}
+        <div className="lg:col-span-7 min-h-[420px] bg-[#E5E3DC] relative">
+          <iframe
+            title="Atlas İş Güvenliği Kartal İstanbul Haritası"
+            src={COMPANY.mapEmbedUrl}
+            className="w-full h-full min-h-[420px] border-0 map-industrial"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
         </div>
       </div>
     </section>

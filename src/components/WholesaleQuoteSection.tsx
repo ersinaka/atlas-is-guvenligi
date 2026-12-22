@@ -1,16 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import {
-  Building2,
-  Percent,
-  FileSpreadsheet,
-  Truck,
-  Send,
-  CheckCircle2,
-  MessageCircle,
-  ClipboardList,
-} from "lucide-react";
+import { Send, MessageCircle, Check } from "lucide-react";
 import { COMPANY } from "@/data/catalog";
 import type { QuoteItem } from "./QuoteDrawer";
 
@@ -25,8 +16,8 @@ const SECTORS = [
   "Lojistik & Depolama",
   "Enerji & Petrokimya",
   "Tersane & Denizcilik",
-  "Otomotiv & Metal İşleme",
-  "Diğer / Bireysel",
+  "Otomotiv & Metal",
+  "Bireysel Alım",
 ];
 
 export function WholesaleQuoteSection({
@@ -41,18 +32,15 @@ export function WholesaleQuoteSection({
   const [notes, setNotes] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
-  const buildSummaryText = () => {
+  const buildSummary = () => {
     const itemsText =
       quoteItems.length > 0
         ? quoteItems
-            .map(
-              (i, idx) =>
-                `${idx + 1}. ${i.product.name} (${i.product.sku}) — ${i.quantity} adet`
-            )
+            .map((i, idx) => `${idx + 1}. ${i.item.name} (${i.item.sku}) - ${i.quantity} adet`)
             .join("\n")
-        : "Belirtilen ürün notu üzerinden teklif talep ediliyor.";
+        : "Not bölümündeki talepler için fiyat teklifi isteniyor.";
 
-    return `Atlas İş Güvenliği Teklif Talebi\nAd Soyad: ${name}\nFirma: ${company || "Bireysel"}\nTelefon: ${phone}\nE-posta: ${email}\nSektör: ${sector}\n\nÜrünler:\n${itemsText}\n\nNotlar: ${notes || "-"}`;
+    return `Atlas İş Güvenliği Teklif Talebi\nAd Soyad: ${name}\nFirma: ${company || "Bireysel"}\nTelefon: ${phone}\nE-posta: ${email}\nSektör: ${sector}\n\nÜrünler:\n${itemsText}\n\nNot: ${notes || "-"}`;
   };
 
   const handleSubmit = (e: FormEvent) => {
@@ -61,248 +49,220 @@ export function WholesaleQuoteSection({
   };
 
   return (
-    <section id="kurumsal-teklif" className="py-20 bg-white scroll-mt-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Left Column: B2B Wholesale Value */}
-          <div className="lg:col-span-5 space-y-6">
-            <div>
-              <span className="inline-block font-mono text-xs font-semibold uppercase tracking-widest text-orange-600 mb-2">
-                Kurumsal &amp; Toptan Satış
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0E1116]">
-                Özel İskonto ve Teklif Usulü Sipariş Desteği
-              </h2>
-              <p className="mt-3 text-slate-600 text-base leading-relaxed">
-                Bireysel mağaza alımlarının yanında fabrika, şantiye ve kurumsal satın alma
-                departmanlarına özel toptan fiyatlandırma, düzenli KKD tedariki ve proje bazlı
-                teklif çözümleri sunuyoruz.
-              </p>
+    <section id="teklif" className="bg-[#F4F3EF] border-b border-[#111214]/15 scroll-mt-24">
+      <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12">
+        {/* Left: Wholesale Terms */}
+        <div className="lg:col-span-5 px-4 sm:px-6 lg:px-10 py-16 lg:py-20 border-b lg:border-b-0 lg:border-r border-[#111214]/15 flex flex-col justify-between">
+          <div>
+            <div className="font-mono text-xs uppercase tracking-widest text-[#E63B1E] font-semibold">
+              04 / KURUMSAL &amp; TOPTAN SATIŞ
             </div>
+            <h2 className="font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-[#111214] mt-1">
+              TEKLİF USULÜ SİPARİŞ VE ÖZEL İSKONTO
+            </h2>
+            <p className="mt-4 text-sm sm:text-base text-[#111214]/75 leading-relaxed">
+              Bireysel mağaza satışlarının yanında fabrika, şantiye ve kurumsal satın alma
+              ekiplerine koli bazlı iskonto, yazılı proforma ve düzenli KKD tedariki sağlıyoruz.
+            </p>
 
-            <div className="space-y-4">
+            <dl className="mt-10 divide-y divide-[#111214]/15 border-y border-[#111214]/15">
               {[
-                {
-                  icon: Percent,
-                  title: "Adet & Koli Bazlı Özel İskonto",
-                  desc: "3M, UVEX, SARA ve tüm stok gruplarında kurumsal hacme özel fiyat avantajı.",
-                },
-                {
-                  icon: FileSpreadsheet,
-                  title: "Aynı Gün Yazılı Proforma & Teklif",
-                  desc: "EN/CE sertifika dosyaları ve teknik föylerle eksiksiz satın alma teklifi.",
-                },
-                {
-                  icon: Building2,
-                  title: "Kurumsal Logo Baskı & Nakış",
-                  desc: "Baret, yelek, softshell ve iş elbiselerinde firma kurumsal kimlik uygulaması.",
-                },
-                {
-                  icon: Truck,
-                  title: "İstanbul İçi Hızlı Teslimat & Türkiye Geneli Kargo",
-                  desc: "Kartal merkez depomuzdan aynı gün sevkiyat veya doğrudan mağaza teslimatı.",
-                },
-              ].map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.title}
-                    className="flex items-start gap-3.5 p-4 rounded-xl bg-[#F8F9FA] border border-slate-200/80"
-                  >
-                    <div className="w-10 h-10 rounded-lg bg-[#0E1116] text-orange-400 flex items-center justify-center shrink-0">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h3 className="text-sm font-bold text-[#0E1116]">{item.title}</h3>
-                      <p className="mt-0.5 text-xs text-slate-600 leading-relaxed">{item.desc}</p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+                ["Fiyatlandırma", "Toptan adet ve koli bazlı özel kurumsal iskonto"],
+                ["Belgelendirme", "CE uygunluk beyanı ve EN teknik föy teslimi"],
+                ["Logo Uygulama", "Baret, Hi-Vis yelek ve iş elbisesinde baskı / nakış"],
+                ["Teslimat", "Kartal mağazadan elden teslim veya Türkiye geneli sevkiyat"],
+              ].map(([k, v]) => (
+                <div key={k} className="py-4 grid grid-cols-12 gap-3">
+                  <dt className="col-span-4 font-mono text-xs font-bold uppercase text-[#111214]">
+                    {k}
+                  </dt>
+                  <dd className="col-span-8 text-sm text-[#111214]/75">{v}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
-          {/* Right Column: Interactive RFQ Form */}
-          <div className="lg:col-span-7">
-            <div className="rounded-3xl border border-slate-200 bg-[#F8F9FA] p-6 sm:p-8 shadow-sm">
-              {/* Synced Quote Items Banner */}
-              <div className="mb-6 p-4 rounded-2xl bg-white border border-slate-200 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center">
-                    <ClipboardList className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="text-sm font-bold text-[#0E1116]">
-                      Teklif Listenizdeki Ürünler ({quoteItems.length} kalem)
-                    </div>
-                    <div className="text-xs text-slate-500">
-                      {quoteItems.length > 0
-                        ? quoteItems
-                            .slice(0, 2)
-                            .map((i) => `${i.product.brand} ${i.product.sku} (${i.quantity} ad.)`)
-                            .join(" · ") +
-                          (quoteItems.length > 2 ? ` +${quoteItems.length - 2} kalem daha` : "")
-                        : "Katalogdan ürün seçebilir veya doğrudan aşağıya ihtiyacınızı yazabilirsiniz."}
-                    </div>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={onOpenDrawer}
-                  className="px-3 py-1.5 rounded-lg border border-slate-300 hover:border-orange-500 text-xs font-semibold text-slate-700 hover:text-orange-600 transition-colors cursor-pointer"
-                >
-                  Listeyi Düzenle
-                </button>
-              </div>
+          <div className="mt-8 pt-6 font-mono text-xs text-[#111214]/65">
+            Doğrudan kurumsal hat:{" "}
+            <a href={COMPANY.phoneHref} className="text-[#111214] font-bold underline">
+              {COMPANY.phoneDisplay}
+            </a>
+          </div>
+        </div>
 
-              {submitted ? (
-                <div className="p-6 sm:p-8 rounded-2xl bg-white border border-emerald-200 text-center space-y-4">
-                  <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
-                    <CheckCircle2 className="w-8 h-8" />
-                  </div>
-                  <h3 className="text-xl font-extrabold text-[#0E1116]">
-                    Teklif Talebiniz Hazırlandı
-                  </h3>
-                  <p className="text-sm text-slate-600 max-w-md mx-auto">
-                    Talebinizi tek tıkla doğrudan WhatsApp hattımıza veya kurumsal e-posta
-                    adresimize ileterek aynı gün fiyatlandırma alabilirsiniz.
-                  </p>
-                  <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                    <a
-                      href={`https://wa.me/${COMPANY.whatsappDigits}?text=${encodeURIComponent(
-                        buildSummaryText()
-                      )}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-colors"
-                    >
-                      <MessageCircle className="w-4 h-4" />
-                      WhatsApp ile Gönder
-                    </a>
-                    <a
-                      href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(
-                        `Kurumsal KKD Teklif Talebi - ${company || name}`
-                      )}&body=${encodeURIComponent(buildSummaryText())}`}
-                      className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0E1116] hover:bg-orange-600 text-white text-sm font-semibold transition-colors"
-                    >
-                      <Send className="w-4 h-4" />
-                      E-posta ile Gönder
-                    </a>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setSubmitted(false)}
-                    className="text-xs font-medium text-slate-500 hover:text-slate-800 underline cursor-pointer pt-2"
-                  >
-                    Formu düzenle / yeni talep oluştur
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="rfq-name" className="block text-xs font-semibold text-slate-700 mb-1.5">
-                        Ad Soyad *
-                      </label>
-                      <input
-                        id="rfq-name"
-                        required
-                        type="text"
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder="Örn. Ahmet Yılmaz"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500/30 focus:border-orange-500"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="rfq-company" className="block text-xs font-semibold text-slate-700 mb-1.5">
-                        Firma / Kurum Adı
-                      </label>
-                      <input
-                        id="rfq-company"
-                        type="text"
-                        value={company}
-                        onChange={(e) => setCompany(e.target.value)}
-                        placeholder="Örn. Anadolu Makina A.Ş."
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500/30 focus:border-orange-500"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="rfq-phone" className="block text-xs font-semibold text-slate-700 mb-1.5">
-                        Telefon / WhatsApp *
-                      </label>
-                      <input
-                        id="rfq-phone"
-                        required
-                        type="tel"
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="05XX XXX XX XX"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500/30 focus:border-orange-500"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="rfq-email" className="block text-xs font-semibold text-slate-700 mb-1.5">
-                        E-posta Adresi *
-                      </label>
-                      <input
-                        id="rfq-email"
-                        required
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="satinalma@firma.com"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500/30 focus:border-orange-500"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label htmlFor="rfq-sector" className="block text-xs font-semibold text-slate-700 mb-1.5">
-                      Faaliyet Sektörü
-                    </label>
-                    <select
-                      id="rfq-sector"
-                      value={sector}
-                      onChange={(e) => setSector(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500/30 focus:border-orange-500"
-                    >
-                      {SECTORS.map((s) => (
-                        <option key={s} value={s}>
-                          {s}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
-                    <label htmlFor="rfq-notes" className="block text-xs font-semibold text-slate-700 mb-1.5">
-                      Talep Detayları, Adetler veya Beden Dağılımı
-                    </label>
-                    <textarea
-                      id="rfq-notes"
-                      rows={4}
-                      value={notes}
-                      onChange={(e) => setNotes(e.target.value)}
-                      placeholder="Örn. 50 adet 3M baret, 100 çift UVEX kesilmeye dirençli eldiven, 30 takım logo baskılı Hi-Vis parka..."
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500/30 focus:border-orange-500"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-semibold text-sm sm:text-base shadow-md shadow-orange-600/20 transition-all cursor-pointer"
-                  >
-                    <Send className="w-4 h-4" />
-                    Teklif Talebi Oluştur
-                  </button>
-                </form>
+        {/* Right: Sharp RFQ Form */}
+        <div className="lg:col-span-7 px-4 sm:px-6 lg:px-10 py-16 lg:py-20 bg-white">
+          {/* Selected Items Bar */}
+          <div className="mb-8 p-4 bg-[#F4F3EF] border border-[#111214]/15 flex flex-wrap items-center justify-between gap-3">
+            <div className="font-mono text-xs">
+              <span className="font-bold text-[#111214]">
+                SEÇİLİ ÜRÜNLER: {quoteItems.length} KALEM
+              </span>
+              {quoteItems.length > 0 && (
+                <span className="block text-[#111214]/60 mt-0.5">
+                  {quoteItems
+                    .slice(0, 2)
+                    .map((i) => `${i.item.sku} (${i.quantity} ad.)`)
+                    .join(" · ")}
+                  {quoteItems.length > 2 ? ` +${quoteItems.length - 2} kalem` : ""}
+                </span>
               )}
             </div>
+            <button
+              type="button"
+              onClick={onOpenDrawer}
+              className="px-3 py-1.5 border border-[#111214] bg-white hover:bg-[#111214] hover:text-white font-mono text-xs font-semibold uppercase transition-colors cursor-pointer"
+            >
+              Listeyi Aç
+            </button>
           </div>
+
+          {submitted ? (
+            <div className="p-8 border border-[#111214] bg-[#F4F3EF] space-y-5">
+              <div className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase text-[#E63B1E]">
+                <Check className="w-4 h-4" />
+                TEKLİF ÖZETİ HAZIR
+              </div>
+              <h3 className="font-display text-3xl font-extrabold uppercase text-[#111214]">
+                TALEBİNİZİ HEMEN İLETİN
+              </h3>
+              <p className="text-sm text-[#111214]/75">
+                Hazırlanan teklif özetini WhatsApp veya e-posta üzerinden doğrudan satış ekibimize
+                gönderin.
+              </p>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <a
+                  href={`https://wa.me/${COMPANY.whatsappDigits}?text=${encodeURIComponent(
+                    buildSummary()
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 h-11 px-5 bg-[#111214] hover:bg-[#E63B1E] text-white font-mono text-xs font-semibold uppercase tracking-wider transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  WhatsApp ile Gönder
+                </a>
+                <a
+                  href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(
+                    `Teklif Talebi - ${company || name}`
+                  )}&body=${encodeURIComponent(buildSummary())}`}
+                  className="inline-flex items-center gap-2 h-11 px-5 border border-[#111214] bg-white hover:bg-[#111214] hover:text-white text-[#111214] font-mono text-xs font-semibold uppercase tracking-wider transition-colors"
+                >
+                  <Send className="w-4 h-4" />
+                  E-posta ile Gönder
+                </a>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSubmitted(false)}
+                className="font-mono text-xs underline text-[#111214]/60 hover:text-[#111214] cursor-pointer"
+              >
+                Formu düzenle
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="f-name" className="block font-mono text-[11px] uppercase font-bold text-[#111214] mb-1.5">
+                    Ad Soyad *
+                  </label>
+                  <input
+                    id="f-name"
+                    required
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Ahmet Yılmaz"
+                    className="w-full h-11 px-3.5 border border-[#111214]/25 bg-[#F4F3EF]/50 text-sm text-[#111214] focus:outline-none focus:border-[#111214]"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="f-company" className="block font-mono text-[11px] uppercase font-bold text-[#111214] mb-1.5">
+                    Firma Adı
+                  </label>
+                  <input
+                    id="f-company"
+                    type="text"
+                    value={company}
+                    onChange={(e) => setCompany(e.target.value)}
+                    placeholder="Firma / Şantiye Adı"
+                    className="w-full h-11 px-3.5 border border-[#111214]/25 bg-[#F4F3EF]/50 text-sm text-[#111214] focus:outline-none focus:border-[#111214]"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="f-phone" className="block font-mono text-[11px] uppercase font-bold text-[#111214] mb-1.5">
+                    Telefon *
+                  </label>
+                  <input
+                    id="f-phone"
+                    required
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="05XX XXX XX XX"
+                    className="w-full h-11 px-3.5 border border-[#111214]/25 bg-[#F4F3EF]/50 text-sm font-mono text-[#111214] focus:outline-none focus:border-[#111214]"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="f-email" className="block font-mono text-[11px] uppercase font-bold text-[#111214] mb-1.5">
+                    E-posta *
+                  </label>
+                  <input
+                    id="f-email"
+                    required
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="satinalma@firma.com"
+                    className="w-full h-11 px-3.5 border border-[#111214]/25 bg-[#F4F3EF]/50 text-sm text-[#111214] focus:outline-none focus:border-[#111214]"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="f-sector" className="block font-mono text-[11px] uppercase font-bold text-[#111214] mb-1.5">
+                  Sektör
+                </label>
+                <select
+                  id="f-sector"
+                  value={sector}
+                  onChange={(e) => setSector(e.target.value)}
+                  className="w-full h-11 px-3.5 border border-[#111214]/25 bg-[#F4F3EF]/50 text-sm text-[#111214] focus:outline-none focus:border-[#111214]"
+                >
+                  {SECTORS.map((s) => (
+                    <option key={s} value={s}>
+                      {s}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor="f-notes" className="block font-mono text-[11px] uppercase font-bold text-[#111214] mb-1.5">
+                  Ürünler, Adetler veya Beden Dağılımı
+                </label>
+                <textarea
+                  id="f-notes"
+                  rows={4}
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  placeholder="Örn: 50 adet 3M baret, 120 çift UVEX eldiven, 30 adet SARA Hi-Vis parka..."
+                  className="w-full p-3.5 border border-[#111214]/25 bg-[#F4F3EF]/50 text-sm text-[#111214] focus:outline-none focus:border-[#111214]"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="w-full h-12 bg-[#E63B1E] hover:bg-[#111214] text-white font-mono text-xs font-bold uppercase tracking-widest transition-colors cursor-pointer"
+              >
+                Teklif Özeti Oluştur
+              </button>
+            </form>
+          )}
         </div>
       </div>
     </section>

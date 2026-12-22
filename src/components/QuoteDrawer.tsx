@@ -1,10 +1,10 @@
 "use client";
 
-import { X, Trash2, Plus, Minus, MessageCircle, ArrowRight, ClipboardList } from "lucide-react";
-import { COMPANY, type Product } from "@/data/catalog";
+import { X, Trash2, Plus, Minus, MessageCircle, ArrowRight } from "lucide-react";
+import { COMPANY, type CatalogItem } from "@/data/catalog";
 
 export interface QuoteItem {
-  product: Product;
+  item: CatalogItem;
   quantity: number;
 }
 
@@ -12,8 +12,8 @@ interface QuoteDrawerProps {
   open: boolean;
   items: QuoteItem[];
   onClose: () => void;
-  onUpdateQty: (productId: string, quantity: number) => void;
-  onRemove: (productId: string) => void;
+  onUpdateQty: (id: string, quantity: number) => void;
+  onRemove: (id: string) => void;
   onClear: () => void;
 }
 
@@ -31,115 +31,111 @@ export function QuoteDrawer({
 
   const buildWhatsAppLink = () => {
     const lines = items.map(
-      (item, idx) =>
-        `${idx + 1}. ${item.product.name} (${item.product.sku}) — ${item.quantity} adet`
+      (q, idx) => `${idx + 1}. ${q.item.name} (${q.item.sku}) - ${q.quantity} adet`
     );
-    const text = `Merhaba Atlas İş Güvenliği,\nAşağıdaki KKD ürünleri için kurumsal/toptan fiyat teklifi rica ediyorum:\n\n${lines.join(
+    const text = `Merhaba Atlas İş Güvenliği,\nAşağıdaki ürünler için fiyat teklifi rica ediyorum:\n\n${lines.join(
       "\n"
     )}`;
     return `https://wa.me/${COMPANY.whatsappDigits}?text=${encodeURIComponent(text)}`;
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-xs" onClick={onClose}>
+    <div
+      className="fixed inset-0 z-50 flex justify-end bg-[#111214]/65"
+      onClick={onClose}
+    >
       <aside
-        className="w-full max-w-md bg-white h-full shadow-2xl flex flex-col"
+        className="w-full max-w-md bg-[#F4F3EF] h-full border-l border-[#111214] flex flex-col"
         onClick={(e) => e.stopPropagation()}
         aria-label="Teklif Listesi"
       >
         {/* Header */}
-        <div className="px-6 py-4 bg-[#0E1116] text-white flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <ClipboardList className="w-5 h-5 text-orange-400" />
-            <div>
-              <h2 className="text-base font-bold">Teklif Listem</h2>
-              <p className="text-xs text-slate-400 font-mono">
-                {items.length} kalem · {totalUnits} adet
-              </p>
-            </div>
+        <div className="px-6 py-4 bg-[#111214] text-white flex items-center justify-between">
+          <div>
+            <h2 className="font-display text-2xl font-bold uppercase tracking-wide">
+              TEKLİF LİSTESİ
+            </h2>
+            <p className="font-mono text-[11px] text-white/60">
+              {items.length} KALEM · {totalUnits} ADET
+            </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-            aria-label="Teklif listesini kapat"
+            className="w-9 h-9 border border-white/20 hover:bg-white hover:text-[#111214] flex items-center justify-center transition-colors cursor-pointer"
+            aria-label="Kapat"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Body */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-3">
+        {/* List */}
+        <div className="flex-1 overflow-y-auto divide-y divide-[#111214]/15">
           {items.length === 0 ? (
-            <div className="h-full flex flex-col items-center justify-center text-center px-6">
-              <div className="w-14 h-14 rounded-2xl bg-slate-100 flex items-center justify-center mb-4">
-                <ClipboardList className="w-7 h-7 text-slate-400" />
-              </div>
-              <p className="font-bold text-slate-800">Teklif listeniz henüz boş</p>
-              <p className="mt-1.5 text-sm text-slate-500">
-                Katalogdan ihtiyacınız olan KKD ve iş kıyafeti ürünlerini ekleyerek hızlıca toptan
-                teklif alabilirsiniz.
+            <div className="p-10 text-center">
+              <p className="font-mono text-xs uppercase font-bold text-[#111214]">
+                Liste Henüz Boş
+              </p>
+              <p className="mt-2 text-sm text-[#111214]/65">
+                Katalog tablosundan ihtiyacınız olan KKD ürünlerini seçip teklif listenize ekleyin.
               </p>
               <a
-                href="#katalog"
+                href="#katalog-tablosu"
                 onClick={onClose}
-                className="mt-5 px-4 py-2.5 rounded-xl bg-[#0E1116] text-white text-sm font-semibold hover:bg-orange-600 transition-colors"
+                className="inline-block mt-6 px-5 py-2.5 bg-[#111214] text-white font-mono text-xs font-semibold uppercase tracking-wider"
               >
-                Kataloğa Göz At
+                Kataloğa Git
               </a>
             </div>
           ) : (
-            items.map(({ product, quantity }) => (
-              <div
-                key={product.id}
-                className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col gap-2.5"
-              >
+            items.map(({ item, quantity }) => (
+              <div key={item.id} className="p-5 bg-white">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <span className="text-[11px] font-mono font-bold text-orange-600">
-                      {product.brand} · {product.sku}
-                    </span>
-                    <h3 className="text-sm font-bold text-slate-900 leading-snug">
-                      {product.name}
-                    </h3>
+                    <div className="font-mono text-[11px] font-bold text-[#E63B1E]">
+                      {item.brand} · {item.sku}
+                    </div>
+                    <div className="text-sm font-bold text-[#111214] mt-0.5 leading-snug">
+                      {item.name}
+                    </div>
                   </div>
                   <button
                     type="button"
-                    onClick={() => onRemove(product.id)}
-                    className="p-1 text-slate-400 hover:text-red-600 transition-colors cursor-pointer"
-                    aria-label="Ürünü kaldır"
+                    onClick={() => onRemove(item.id)}
+                    className="p-1 text-[#111214]/40 hover:text-[#E63B1E] cursor-pointer"
+                    aria-label="Kaldır"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
                 </div>
 
-                <div className="flex items-center justify-between">
-                  <span className="text-xs text-slate-500">{product.standards.slice(0, 2).join(" · ")}</span>
-                  <div className="inline-flex items-center rounded-lg border border-slate-300 bg-white overflow-hidden">
+                <div className="mt-3 flex items-center justify-between">
+                  <span className="font-mono text-[11px] text-[#111214]/55">{item.standards}</span>
+                  <div className="inline-flex items-center border border-[#111214]/25 bg-[#F4F3EF]">
                     <button
                       type="button"
-                      onClick={() => onUpdateQty(product.id, Math.max(1, quantity - 5))}
-                      className="px-2 py-1 hover:bg-slate-100 text-slate-700 cursor-pointer"
-                      aria-label="Adet azalt"
+                      onClick={() => onUpdateQty(item.id, Math.max(1, quantity - 5))}
+                      className="w-7 h-7 flex items-center justify-center hover:bg-[#111214] hover:text-white cursor-pointer"
+                      aria-label="Azalt"
                     >
-                      <Minus className="w-3.5 h-3.5" />
+                      <Minus className="w-3 h-3" />
                     </button>
                     <input
                       type="number"
                       min={1}
                       value={quantity}
                       onChange={(e) =>
-                        onUpdateQty(product.id, Math.max(1, Number(e.target.value) || 1))
+                        onUpdateQty(item.id, Math.max(1, Number(e.target.value) || 1))
                       }
-                      className="w-14 text-center text-xs font-mono font-bold text-slate-900 focus:outline-none"
+                      className="w-12 text-center font-mono text-xs font-bold bg-transparent focus:outline-none"
                     />
                     <button
                       type="button"
-                      onClick={() => onUpdateQty(product.id, quantity + 5)}
-                      className="px-2 py-1 hover:bg-slate-100 text-slate-700 cursor-pointer"
-                      aria-label="Adet artır"
+                      onClick={() => onUpdateQty(item.id, quantity + 5)}
+                      className="w-7 h-7 flex items-center justify-center hover:bg-[#111214] hover:text-white cursor-pointer"
+                      aria-label="Artır"
                     >
-                      <Plus className="w-3.5 h-3.5" />
+                      <Plus className="w-3 h-3" />
                     </button>
                   </div>
                 </div>
@@ -148,13 +144,13 @@ export function QuoteDrawer({
           )}
         </div>
 
-        {/* Footer Actions */}
+        {/* Footer */}
         {items.length > 0 && (
-          <div className="p-5 border-t border-slate-200 bg-white space-y-2.5">
+          <div className="p-5 border-t border-[#111214]/15 bg-white space-y-2.5">
             <a
-              href="#kurumsal-teklif"
+              href="#teklif"
               onClick={onClose}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-sm font-semibold transition-colors"
+              className="w-full h-11 bg-[#E63B1E] hover:bg-[#111214] text-white font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
             >
               Teklif Formuna Aktar
               <ArrowRight className="w-4 h-4" />
@@ -163,15 +159,15 @@ export function QuoteDrawer({
               href={buildWhatsAppLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-colors"
+              className="w-full h-11 bg-[#111214] hover:bg-[#E63B1E] text-white font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
             >
               <MessageCircle className="w-4 h-4" />
-              WhatsApp ile Hızlı Gönder
+              WhatsApp ile Gönder
             </a>
             <button
               type="button"
               onClick={onClear}
-              className="w-full text-center text-xs font-medium text-slate-500 hover:text-red-600 py-1 cursor-pointer"
+              className="w-full py-1 font-mono text-[11px] uppercase text-[#111214]/55 hover:text-[#E63B1E] cursor-pointer"
             >
               Listeyi Temizle
             </button>

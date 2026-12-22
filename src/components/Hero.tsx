@@ -1,117 +1,97 @@
-"use client";
-
 import Image from "next/image";
-import { ArrowRight, ShieldCheck, Star, Building2, Truck, Award } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Star } from "lucide-react";
 import { COMPANY } from "@/data/catalog";
 
 export function Hero() {
   return (
-    <section className="relative bg-[#0E1116] text-white overflow-hidden">
-      {/* Background Hero Photo */}
-      <div className="absolute inset-0">
-        <Image
-          src="/images/hero-safety.jpg"
-          alt="Atlas İş Güvenliği — Endüstriyel KKD ve iş güvenliği uzmanı"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center lg:object-[75%_center]"
-        />
-        {/* Crisp Left-to-Right Editorial Scrim */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0E1116] via-[#0E1116]/90 lg:via-[#0E1116]/75 to-[#0E1116]/25" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0E1116] via-transparent to-[#0E1116]/30" />
-      </div>
+    <section className="bg-[#F4F3EF] border-b border-[#111214]/15">
+      <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12">
+        {/* Left Editorial Column */}
+        <div className="lg:col-span-6 px-4 sm:px-6 lg:px-10 py-12 lg:py-20 flex flex-col justify-between bg-blueprint border-b lg:border-b-0 lg:border-r border-[#111214]/15">
+          <div>
+            {/* Top Registration Line */}
+            <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-widest text-[#111214]/70 mb-8">
+              <span className="inline-flex items-center gap-1.5 text-[#111214] font-semibold">
+                <span className="w-2 h-2 bg-[#E63B1E]" />
+                {COMPANY.district}
+              </span>
+              <span className="text-[#111214]/25">/</span>
+              <span className="inline-flex items-center gap-1 text-[#111214] font-semibold">
+                <Star className="w-3 h-3 fill-[#E63B1E] text-[#E63B1E]" />
+                {COMPANY.rating} ({COMPANY.reviewCount} Google)
+              </span>
+              <span className="text-[#111214]/25">/</span>
+              <span>CE · EN STANDARTLI</span>
+            </div>
 
-      {/* Main Hero Content */}
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 lg:pt-24 lg:pb-28">
-        <div className="max-w-2xl">
-          {/* Trust & Location Badge */}
-          <div className="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 mb-6">
-            <span className="inline-flex items-center gap-1 text-amber-400 font-bold text-xs">
-              <Star className="w-3.5 h-3.5 fill-amber-400" />
-              {COMPANY.rating}
-            </span>
-            <span className="text-xs text-slate-300">
-              ({COMPANY.reviewCount} Google Değerlendirmesi)
-            </span>
-            <span className="text-white/25">•</span>
-            <span className="text-xs font-mono text-orange-300">Kartal / İstanbul</span>
+            {/* Massive Architectural Headline */}
+            <h1 className="font-display text-5xl sm:text-6xl xl:text-[5.25rem] font-extrabold uppercase leading-[0.94] tracking-tight text-[#111214]">
+              ENDÜSTRİYEL
+              <br />
+              <span className="text-[#E63B1E]">İŞ GÜVENLİĞİ</span>
+              <br />
+              VE KKD TEDARİKİ
+            </h1>
+
+            <p className="mt-7 text-base sm:text-lg text-[#111214]/75 max-w-lg leading-relaxed">
+              İstanbul Kartal merkezli tedarik noktamızda 3M, UVEX ve SARA başta olmak üzere CE ve
+              EN belgeli kişisel koruyucu donanımlar, iş kıyafetleri, yüksekte çalışma ve LOTO
+              sistemleri sunuyoruz.
+            </p>
+
+            {/* Sharp Rectangular CTAs */}
+            <div className="mt-9 flex flex-wrap gap-3">
+              <a
+                href="#katalog-tablosu"
+                className="inline-flex items-center gap-2.5 h-12 px-6 bg-[#111214] hover:bg-[#E63B1E] text-white font-mono text-xs font-semibold uppercase tracking-wider transition-colors"
+              >
+                Kataloğu Aç
+                <ArrowDownRight className="w-4 h-4" />
+              </a>
+              <a
+                href="#teklif"
+                className="inline-flex items-center gap-2.5 h-12 px-6 border border-[#111214] bg-white hover:bg-[#111214] hover:text-white text-[#111214] font-mono text-xs font-semibold uppercase tracking-wider transition-colors"
+              >
+                Toptan Teklif İste
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            </div>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight leading-[1.1] text-white">
-            Sahada Sıfır Taviz:{" "}
-            <span className="text-orange-400">CE &amp; EN Standartlı</span> İş Güvenliği Ekipmanları
-          </h1>
-
-          <p className="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
-            İstanbul merkezli <strong className="text-white font-semibold">Atlas İş Güvenliği</strong>;
-            3M, UVEX ve SARA başta olmak üzere sertifikalı kişisel koruyucu donanım (KKD), iş
-            kıyafetleri, yüksekte çalışma, trafik ve LOTO çözümlerinde bireysel ve kurumsal toptan
-            tedarik sağlar.
-          </p>
-
-          {/* EN Standard Pills */}
-          <div className="mt-6 flex flex-wrap gap-2">
-            {["CE Sertifikalı", "EN 397", "EN 166", "EN 149", "EN 388", "EN ISO 20345", "EN 361"].map(
-              (code) => (
-                <span
-                  key={code}
-                  className="px-2.5 py-1 rounded bg-white/10 border border-white/15 text-xs font-mono text-slate-200"
-                >
-                  {code}
-                </span>
-              )
-            )}
-          </div>
-
-          {/* Primary CTAs */}
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
-            <a
-              href="#katalog"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-orange-600/25 transition-all"
-            >
-              Ürün Kataloğunu İncele
-              <ArrowRight className="w-4 h-4" />
-            </a>
-            <a
-              href="#kurumsal-teklif"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 text-white font-semibold text-sm sm:text-base transition-all"
-            >
-              Toptan &amp; Kurumsal Teklif Al
-            </a>
+          {/* Bottom Spec Strip */}
+          <div className="mt-12 pt-6 border-t border-[#111214]/15 grid grid-cols-3 gap-4 font-mono">
+            <div>
+              <div className="text-[10px] uppercase tracking-wider text-[#111214]/50">Markalar</div>
+              <div className="text-xs sm:text-sm font-bold text-[#111214] mt-0.5">3M · UVEX · SARA</div>
+            </div>
+            <div>
+              <div className="text-[10px] uppercase tracking-wider text-[#111214]/50">Satış Modeli</div>
+              <div className="text-xs sm:text-sm font-bold text-[#111214] mt-0.5">Bireysel &amp; Toptan</div>
+            </div>
+            <div>
+              <div className="text-[10px] uppercase tracking-wider text-[#111214]/50">Uygunluk</div>
+              <div className="text-xs sm:text-sm font-bold text-[#111214] mt-0.5">CE / EN Belgeli</div>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Bottom Metric / Capability Strip */}
-      <div className="relative border-t border-white/10 bg-[#0E1116]/85 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 grid grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="flex items-start gap-3">
-            <ShieldCheck className="w-5 h-5 text-orange-400 shrink-0 mt-0.5" />
-            <div>
-              <div className="text-sm font-bold text-white">CE &amp; EN Uyumlu Stok</div>
-              <div className="text-xs text-slate-400">İSG denetimlerine tam uyumlu belgeli ürünler</div>
+        {/* Right Full-Bleed Editorial Photo */}
+        <div className="lg:col-span-6 relative min-h-[380px] sm:min-h-[480px] lg:min-h-[640px] bg-[#111214]">
+          <Image
+            src="/images/hero-safety.jpg"
+            alt="Atlas İş Güvenliği saha mühendisi ve KKD ekipmanları"
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-cover object-center"
+          />
+          {/* Crisp Architectural Caption Block (No blur-pill slop) */}
+          <div className="absolute bottom-0 left-0 right-0 sm:right-auto bg-[#111214] text-white px-5 py-4 border-t sm:border-r border-white/15">
+            <div className="font-mono text-[10px] uppercase tracking-widest text-[#E63B1E]">
+              STOK &amp; KURUMSAL SEVKİYAT
             </div>
-          </div>
-          <div className="flex items-start gap-3">
-            <Award className="w-5 h-5 text-orange-400 shrink-0 mt-0.5" />
-            <div>
-              <div className="text-sm font-bold text-white">3M · UVEX · SARA</div>
-              <div className="text-xs text-slate-400">Dünya standartlarında orijinal marka tedariki</div>
-            </div>
-          </div>
-          <div className="flex items-start gap-3">
-            <Building2 className="w-5 h-5 text-orange-400 shrink-0 mt-0.5" />
-            <div>
-              <div className="text-sm font-bold text-white">Kurumsal &amp; Toptan Satış</div>
-              <div className="text-xs text-slate-400">Özel iskonto, teklif usulü ve düzenli sevkiyat</div>
-            </div>
-          </div>
-          <div className="flex items-start gap-3">
-            <Truck className="w-5 h-5 text-orange-400 shrink-0 mt-0.5" />
-            <div>
-              <div className="text-sm font-bold text-white">Kartal / İstanbul Merkez</div>
-              <div className="text-xs text-slate-400">Mağazadan teslim ve Türkiye geneli hızlı kargo</div>
+            <div className="text-xs sm:text-sm font-medium mt-0.5">
+              Cumhuriyet, Önal Sk. No:12 · Kartal / İstanbul
             </div>
           </div>
         </div>

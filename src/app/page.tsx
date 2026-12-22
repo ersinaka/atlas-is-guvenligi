@@ -1,12 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import type { Product } from "@/data/catalog";
+import type { CatalogItem } from "@/data/catalog";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { CatalogSection } from "@/components/CatalogSection";
 import { WorkwearAndBrands } from "@/components/WorkwearAndBrands";
-import { StandardsSection } from "@/components/StandardsSection";
 import { WholesaleQuoteSection } from "@/components/WholesaleQuoteSection";
 import { ContactLocationSection } from "@/components/ContactLocationSection";
 import { QuoteDrawer, type QuoteItem } from "@/components/QuoteDrawer";
@@ -16,33 +15,27 @@ export default function HomePage() {
   const [quoteItems, setQuoteItems] = useState<QuoteItem[]>([]);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
-  const handleAddToQuote = (product: Product, quantity = 10) => {
+  const handleAddToQuote = (item: CatalogItem, quantity = 10) => {
     setQuoteItems((prev) => {
-      const existing = prev.find((item) => item.product.id === product.id);
+      const existing = prev.find((q) => q.item.id === item.id);
       if (existing) {
-        return prev.map((item) =>
-          item.product.id === product.id
-            ? { ...item, quantity: item.quantity + quantity }
-            : item
+        return prev.map((q) =>
+          q.item.id === item.id ? { ...q, quantity: q.quantity + quantity } : q
         );
       }
-      return [...prev, { product, quantity }];
+      return [...prev, { item, quantity }];
     });
   };
 
-  const handleUpdateQty = (productId: string, quantity: number) => {
+  const handleUpdateQty = (id: string, quantity: number) => {
     setQuoteItems((prev) =>
-      prev.map((item) =>
-        item.product.id === productId ? { ...item, quantity } : item
-      )
+      prev.map((q) => (q.item.id === id ? { ...q, quantity } : q))
     );
   };
 
-  const handleRemove = (productId: string) => {
-    setQuoteItems((prev) => prev.filter((item) => item.product.id !== productId));
+  const handleRemove = (id: string) => {
+    setQuoteItems((prev) => prev.filter((q) => q.item.id !== id));
   };
-
-  const handleClear = () => setQuoteItems([]);
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -54,11 +47,10 @@ export default function HomePage() {
       <main className="flex-1">
         <Hero />
         <CatalogSection
-          quoteIds={quoteItems.map((i) => i.product.id)}
+          quoteIds={quoteItems.map((q) => q.item.id)}
           onAddToQuote={handleAddToQuote}
         />
         <WorkwearAndBrands />
-        <StandardsSection />
         <WholesaleQuoteSection
           quoteItems={quoteItems}
           onOpenDrawer={() => setDrawerOpen(true)}
@@ -74,7 +66,7 @@ export default function HomePage() {
         onClose={() => setDrawerOpen(false)}
         onUpdateQty={handleUpdateQty}
         onRemove={handleRemove}
-        onClear={handleClear}
+        onClear={() => setQuoteItems([])}
       />
     </div>
   );
